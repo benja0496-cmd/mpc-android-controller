@@ -1,0 +1,1 @@
+package android.bluetooth; public class BluetoothGatt{public static final int GATT_SUCCESS=0,CONNECTION_PRIORITY_HIGH=1,CONNECTION_PRIORITY_BALANCED=0; public boolean requestConnectionPriority(int p){return true;} public void close(){}}

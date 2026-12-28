@@ -1,0 +1,1 @@
+package android.os; public class SystemClock{public static long elapsedRealtimeNanos(){return Handler.t*1000000L;} public static long elapsedRealtime(){return Handler.t;}}

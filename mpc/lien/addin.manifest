@@ -1,0 +1,3 @@
+ADDIN_ID=s25-bluetooth
+ADDIN_NAME="S25 Bluetooth ABRACADABJA"
+ADDIN_BOOT=lien.sh

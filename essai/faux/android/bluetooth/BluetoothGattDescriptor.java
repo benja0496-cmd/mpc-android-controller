@@ -1,0 +1,1 @@
+package android.bluetooth; public class BluetoothGattDescriptor{public static final int PERMISSION_READ=1,PERMISSION_WRITE=16; public BluetoothGattDescriptor(java.util.UUID u,int a){}}

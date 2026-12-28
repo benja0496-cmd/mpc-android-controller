@@ -1,0 +1,1 @@
+package android.bluetooth.le; public class BluetoothLeAdvertiser{public static AdvertiseCallback c;public static int departs; public void startAdvertising(AdvertiseSettings a,AdvertiseData b,AdvertiseData d,AdvertiseCallback k){c=k;departs++;new android.os.Handler(null).postDelayed(()->k.onStartSuccess(a),20);} public void stopAdvertising(AdvertiseCallback k){if(c==k)c=null;}}

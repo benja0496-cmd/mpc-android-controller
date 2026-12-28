@@ -1,0 +1,3 @@
+package android.os; import java.util.*; public class Handler{public static long t,n; static class E{long q,o;Runnable r;} static final ArrayList<E> l=new ArrayList<>(); public Handler(Looper x){}
+ public boolean post(Runnable r){return postDelayed(r,0);} public boolean postDelayed(Runnable r,long d){E e=new E();e.q=t+d;e.o=n++;e.r=r;l.add(e);return true;} public void removeCallbacks(Runnable r){l.removeIf(e->e.r==r);}
+ public static void avance(long d){long f=t+d;while(true){E m=null;for(E e:l)if(e.q<=f&&(m==null||e.q<m.q||e.q==m.q&&e.o<m.o))m=e;if(m==null)break;l.remove(m);t=Math.max(t,m.q);m.r.run();}t=f;}}

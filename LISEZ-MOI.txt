@@ -1,0 +1,59 @@
+MPC CONTROLEUR 1.8 - ANDROID (reprise du contrôleur NanoPi v57)
+
+INSTALLER
+1. PC : MPC allumée, projet sauvegardé, lancer INSTALLER-SCRIPT-MPC.bat (mot de passe de la MPC).
+   Donner l'adresse de la MPC, puis le nom Bluetooth exact du téléphone.
+2. Téléphone : ouvrir MPC-Controleur-1.8.apk.
+3. Ouvrir l'application AVANT de rallumer la MPC, puis éteindre et rallumer la MPC.
+4. Si la MPC ne se reconnecte pas seule : la connecter au téléphone.
+5. MPC, Préférences > MIDI : activer le port du téléphone (Control aussi, pour les flèches MODE de la page Q-Link).
+
+UTILISER
+- MPC : clips, Q-Link, mixeur, vues, lecture.   MIDI : sliders, boutons, XY, encodeurs.   LIVE : 4 pages d'encodeurs.
+- Encodeurs : glisser le doigt pour tourner ; toucher la case du bas pour le poussoir.
+- Case « Connecté » en haut à droite : liaison, écran de la MPC, MANUEL (gestes cachés), OPTIONS, journal.
+- Français ou anglais : boutons FRANÇAIS et ENGLISH, en haut de la page « Connecté ».
+- Doigt gardé 2 s sur « Connecté » : verrouille l'écran.
+- Le geste Retour ferme une page ouverte mais ne quitte jamais l'application.
+- Réglages d'origine : canal 2, thème Contraste, style Relief, icônes Symboles.
+
+
+METTRE À JOUR PAR WI-FI (à partir de la 1.3 installée)
+1. Téléphone et PC sur le même Wi-Fi. MPC éteinte de préférence.
+2. Téléphone : case « Connecté » > MISE À JOUR. Laisser la fenêtre ouverte.
+3. PC : lancer ENVOYER-AU-TELEPHONE.bat (à côté du nouvel APK). Il trouve le téléphone et envoie la dernière version.
+4. Téléphone : accepter l'installation, puis rouvrir l'application.
+La réception n'est ouverte que pendant cette fenêtre, et refuse tout fichier qui n'a pas la même signature.
+
+FLÈCHES (clips et mixeur)
+Appui court : une piste ou une scène. Doigt gardé une demi-seconde : une page entière (8 ou 16 pistes, 6 scènes).
+Il faut le script MPC 3.7 : INSTALLER-SCRIPT-MPC.bat, puis redémarrer la MPC.
+
+ÉCRAN DE LA MPC (1.5)
+À gauche : fermer, principal, clips, mixeur, plugin, grille, navigateur. Mixeur : retoucher pour changer de page.
+À droite : piste, lecture/pause, stop, rec, piste - / +, boucle, annuler.
+Boutons colorés selon l'état de la MPC : il faut le script MPC 3.7.
+
+BLUETOOTH AUTOMATIQUE
+Lancer une fois BLUETOOTH-AUTO.bat : un petit assistant sur la MPC reconnecte le téléphone tout seul,
+sans ouvrir la page Bluetooth. Il démarre avec la MPC, grâce à Addin Restore (déjà présent).
+Il ne se connecte que si l'application est ouverte ou prête. Journal : /data/mpc-addins/s25-bluetooth/journal.txt
+Le retirer : sh /data/mpc-addins/s25-bluetooth/retirer.sh
+
+LIAISON (depuis la 1.2)
+- Une notification « MPC Contrôleur prêt » reste affichée : le MIDI reste présent même si l'application n'est plus à l'écran,
+  pour que la MPC ne cache plus le téléphone. Pour tout arrêter : bouton Quitter de la notification.
+- Depuis la 1.3, elle revient seule après une mise à jour ou un redémarrage du téléphone, sauf après « Quitter ».
+- Case « Connecté » : Associé, MIDI trouvé, Relances, Livrés. Si la MPC se connecte sans trouver le MIDI,
+  l'application le lui redemande jusqu'à 3 fois (environ 30 secondes).
+- Pendant que la MPC cherche : laisser l'application sur la page « Connecté ». RELANCER ne sert que si on est déjà connecté.
+- Si le téléphone reste invisible : REPARER-BLUETOOTH.bat (version 2). Il fait l'association lui-même.
+
+CAPTEURS (MIDI > CAPTEURS)
+- Avant/arrière CC 85, gauche/droite 86, volant 87, main lumière 88, main proche 89, secousse 90.
+- ACTIF : envoie en continu, même sur une autre page. TENIR : seulement tant que le doigt appuie.
+- SEUL : ce capteur envoie seul pendant 2 secondes, pour MIDI Learn.
+- FIGER : garde les dernières valeurs et n'envoie plus. CALIBRER : la position et la lumière actuelles deviennent le repos.
+- CC, canal, couleur, courbe, mini, maxi : OPTIONS > XY / CAPT.
+
+Idées de reconnexion et de jeu inspirées d'AXiS (L'Cronx / sunskiefer), avec un code écrit pour cette application.

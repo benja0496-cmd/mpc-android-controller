@@ -1,0 +1,8 @@
+package be.abracadabja.mpc; import android.bluetooth.*; import android.bluetooth.le.*; import android.os.Handler; import android.content.*;
+public class Repos{public static void main(String[] a){Liaison l=Liaison.prendre(new Context());final StringBuilder j=new StringBuilder();l.suivi=new Liaison.Suivi(){public void change(){} public void note(String s){j.append(Handler.t+" "+s+"\n");} public void recuBle(byte[] d){} public void recuUsb(byte[] d,int o,int n){} public void parti(){}};
+ l.demarrer();Handler.avance(120000);System.out.println("2 min visible, rien d'autre : "+BluetoothLeAdvertiser.departs+" depart(s)");
+ BluetoothGattServerCallback r=BluetoothManager.s.r;int d0=BluetoothLeAdvertiser.departs;BluetoothDevice m=new BluetoothDevice("40:FD","MPC Live III");
+ r.onConnectionStateChange(m,0,2);Handler.avance(60000);System.out.println("MPC reliee sans MIDI, jamais connue : "+(BluetoothLeAdvertiser.departs-d0)+" depart(s)");
+ for(int i=0;i<4;i++){r.onConnectionStateChange(m,0,0);Handler.avance(3000);r.onConnectionStateChange(m,0,2);Handler.avance(12000);}System.out.println("lien qui va et vient : "+(BluetoothLeAdvertiser.departs-d0)+" depart(s)");
+ d0=BluetoothLeAdvertiser.departs;r.onConnectionStateChange(m,0,0);for(int i=0;i<3;i++){l.relancer();Handler.avance(15000);}System.out.println("3 x RELANCER : "+(BluetoothLeAdvertiser.departs-d0)+" depart(s)");
+ d0=BluetoothLeAdvertiser.departs;for(int i=0;i<3;i++){l.devant(false);Handler.avance(2000);l.devant(true);Handler.avance(13000);}System.out.println("3 x changer d'application : "+(BluetoothLeAdvertiser.departs-d0)+" depart(s)");}}

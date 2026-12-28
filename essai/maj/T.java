@@ -1,0 +1,2 @@
+package be.abracadabja.mpc; import java.io.*;
+public class T{public static void main(String[] a)throws Exception{final File d=new File(a[0]);Recepteur r=new Recepteur("1.2",d,new Recepteur.Suite(){int n;public void avance(int p){n++;} public String recu(File f){System.out.println("recu "+f.length()+" octets, "+n+" etapes");return a[1].equals("ok")?"OK : recu. Accepte l'installation sur le telephone.":"Refuse : signature differente";}});r.ouvrir();Thread.sleep(Long.parseLong(a[2]));r.fermer();}}

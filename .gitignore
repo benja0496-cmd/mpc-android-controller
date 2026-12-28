@@ -1,0 +1,16 @@
+# the signing key must never be published
+cle/
+*.jks
+b/
+lib/
+c/moteur.c
+c/ecran_tel.h
+c/moteur-pc
+/MPC-Controleur-*.apk
+resultat-*.txt
+adresse-mpc.txt
+nom-telephone.txt
+essai/image
+essai/*/o/
+captures/xy.png
+__pycache__/

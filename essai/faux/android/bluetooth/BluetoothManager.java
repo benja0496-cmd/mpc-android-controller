@@ -1,0 +1,1 @@
+package android.bluetooth; public class BluetoothManager{public static BluetoothGattServer s; public BluetoothAdapter getAdapter(){return BluetoothAdapter.A;} public BluetoothGattServer openGattServer(android.content.Context c,BluetoothGattServerCallback r){s=new BluetoothGattServer(r);return s;}}

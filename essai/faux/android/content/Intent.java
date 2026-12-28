@@ -1,0 +1,1 @@
+package android.content; public class Intent{int s;public Intent(int s){this.s=s;} public int getIntExtra(String a,int b){return s;}}

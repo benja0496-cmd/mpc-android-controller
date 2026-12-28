@@ -1,0 +1,1 @@
+package android.content; public class SharedPreferences{java.util.HashMap<String,String> m=new java.util.HashMap<>(); public String getString(String a,String b){return m.getOrDefault(a,b);} public class Editor{public Editor putString(String a,String b){m.put(a,b);return this;} public void apply(){}} public Editor edit(){return new Editor();}}

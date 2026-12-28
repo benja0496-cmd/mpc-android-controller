@@ -1,0 +1,1 @@
+package android.bluetooth.le; public class AdvertiseData{public static class Builder{public Builder addServiceUuid(android.os.ParcelUuid u){return this;} public Builder setIncludeDeviceName(boolean b){return this;} public AdvertiseData build(){return null;}}}
