@@ -1,6 +1,6 @@
 # MPC Android Controller
 
-**Your phone as a touch controller for the Akai MPC Live III, over Bluetooth MIDI.**
+**Your phone as a touch controller for the Akai MPC Live III: an Android app over Bluetooth MIDI, or a web page over Wi-Fi for any phone, tablet or computer.**
 
 Launch clips, mix 8 or 16 tracks, turn the Q-Links, change views and drive the transport from an Android phone. The names, colours and values come from your project, live.
 
@@ -29,6 +29,7 @@ By **ABRACADABJA**. The app is in English and French. [Version française plus b
 - **MIDI pages:** sliders, buttons, XY pad, encoders, plus four pages of encoders to rename. Made for MIDI Learn.
 - **Phone sensors:** tilt, turn, light, proximity and shake send CCs.
 - **English or French:** follows the phone's language, or choose on the « Connected » page.
+- **Browser version (new):** the same pages in a web browser, nothing to install on the phone, tablet or computer. [How to install it](#browser-version).
 - **Manual inside the app:** « Connected » > MANUAL, for the gestures you would not guess.
 
 ## What you need
@@ -65,7 +66,22 @@ If the MPC does not see the phone, or connects without MIDI, run `REPARER-BLUETO
 
 To update later, touch « Connected » > UPDATE on the phone, then run `ENVOYER-AU-TELEPHONE.bat` on the PC. The phone accepts files only while that window is open, only from the local network, and only with the same signature.
 
+## Browser version
+
+The same controller as a web page served by the MPC itself: clips, mixer, Q-Links, views, transport and MIDI pages. It does not use Bluetooth and works with or without the Android app. The MPC's screen and the phone's sensors are in the Android app only.
+
+You need *Addin Restore* 1.3.0 or later on the MPC (from [Open MPC](https://github.com/open-mpc/mpc-vst-plugins)). Without it, the page stops working at the next restart.
+
+1. Save your project. MPC on and on the Wi-Fi: run `NAVIGATEUR-MPC.bat` and type the MPC's address.
+2. Turn the MPC off and on, then wait a minute.
+3. On the MPC, Preferences > MIDI: enable « MPC Navigateur », and **Control** on that port too for the Q-LINK MODE button.
+4. On a device on the same Wi-Fi, open `http://` + the MPC's address + `:6741`, for example `http://192.168.1.50:6741`.
+
+One device at a time: the last one opened takes control. **There is no password:** anyone on the same local network can open the page, so use it on a network you trust.
+
 ## Remove
+
+- Browser version: `sh /data/mpc-addins/mpc-navigateur/retirer.sh` on the MPC, then restart it.
 
 - App: uninstall it from the phone.
 - MPC script: delete the `S25MPC` folder in `MPC Documents/Devices`.
@@ -73,7 +89,7 @@ To update later, touch « Connected » > UPDATE on the phone, then run `ENVOYER-
 
 ## Build
 
-`construire.sh` builds the APK on Linux (the packages it needs are listed at the top) and makes its own signing key. An APK signed with another key cannot update the published one: uninstall it first. The drawing engine is in C (`c/`), the Android part in Java (`src/`), the MPC script in Lua (`mpc/`).
+`construire.sh` builds the APK on Linux (the packages it needs are listed at the top) and makes its own signing key. An APK signed with another key cannot update the published one: uninstall it first. The drawing engine is in C (`c/`), the Android part in Java (`src/`), the MPC script in Lua (`mpc/`). For the browser version, run `construire.sh` first, then `web/construire.sh` and `web/fabriquer.py`: the same engine becomes WebAssembly, served by a small C program on the MPC.
 
 ## En français
 
@@ -95,6 +111,15 @@ To update later, touch « Connected » > UPDATE on the phone, then run `ENVOYER-
 2. Une seule fois : enregistrez votre projet, puis lancez `REGLER-MODE-QLINK.bat`. Il relie la touche à la fonction MIDI Learn « Q-Link Mode » et redémarre la MPC. Il change deux lignes, « Q-Link Mode » et la fonction 84, et garde les originaux dans `MPC Documents/sauvegarde-midi-learn`.
 
 Volume, pan et sends sont dans la page MIXER, touche FADER.
+
+**Version navigateur (nouveau).** Le même contrôleur dans une page web, en Wi-Fi, sur téléphone, tablette ou ordinateur, sans rien installer dessus. L'écran de la MPC et les capteurs restent réservés à l'application Android. Il faut Addin Restore 1.3.0 ou plus récent sur la MPC, sinon la page s'arrête au redémarrage.
+
+1. Enregistrez votre projet. MPC allumée et sur le Wi-Fi : lancez `NAVIGATEUR-MPC.bat` et donnez l'adresse de la MPC.
+2. Éteignez et rallumez la MPC, puis attendez une minute.
+3. Sur la MPC, Préférences > MIDI : activez « MPC Navigateur », et aussi **Control** sur ce port pour la touche MODE Q-LINK.
+4. Sur le même Wi-Fi, ouvrez `http://` + l'adresse de la MPC + `:6741`, par exemple `http://192.168.1.50:6741`.
+
+Un seul appareil à la fois : le dernier ouvert prend la main. **Il n'y a pas de mot de passe :** toute personne sur le même réseau local peut ouvrir la page.
 
 Essayé seulement avec un Samsung Galaxy S25 et une MPC Live III sous MPC OS 3.11. Les installateurs ont été rendus génériques pour cette version : cette partie n'a été essayée qu'en simulation. Commencez sur un projet sans importance.
 

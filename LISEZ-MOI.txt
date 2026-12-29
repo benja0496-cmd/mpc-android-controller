@@ -43,6 +43,12 @@ OBLIGATOIRE, sinon rien ne change :
 ICÔNES (nouveau dans la 1.9)
 OPTIONS > THÈMES > Icônes : DESSINS, SYMBOLES ou COULEUR.
 
+VERSION NAVIGATEUR (téléphone, tablette ou ordinateur, en Wi-Fi)
+Il faut Addin Restore 1.3.0 ou plus récent sur la MPC.
+1. Projet sauvegardé : lancer NAVIGATEUR-MPC.bat, puis éteindre et rallumer la MPC.
+2. MPC, Préférences > MIDI : activer « MPC Navigateur » (Control aussi, pour la touche MODE Q-LINK).
+3. Ouvrir http://ADRESSE-DE-LA-MPC:6741 sur le même Wi-Fi. Pas de mot de passe : réseau de confiance seulement.
+
 BLUETOOTH AUTOMATIQUE
 Lancer une fois BLUETOOTH-AUTO.bat : un petit assistant sur la MPC reconnecte le téléphone tout seul,
 sans ouvrir la page Bluetooth. Il démarre avec la MPC, grâce à Addin Restore (déjà présent).

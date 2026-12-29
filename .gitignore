@@ -14,3 +14,9 @@ essai/image
 essai/*/o/
 captures/xy.png
 __pycache__/
+web/fichiers.h
+web/moteur.wasm
+web/moteur_web.c
+web/mpcweb.lua
+web/serveur
+web/serveur-pc
