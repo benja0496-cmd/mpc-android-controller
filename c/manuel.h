@@ -60,6 +60,7 @@ static const Ligne m_ca[]={
  {0,0}};
 static const Ligne m_as[]={
  {"MIDI Learn","Pour les encodeurs, choisir sur la MPC : Rel CC 2's Complement."},
+ {"MODE Q-LINK ne change rien ?","Sur la MPC, Préférences > MIDI : activer Control pour ce port. Il faut aussi avoir lancé REGLER-MODE-QLINK une fois."},
  {"Encodeurs","Glisser pour tourner. Toucher la case du bas pour appuyer."},
  {"PRESETS","Dans OPTIONS : enregistre tous les réglages, pour les retrouver plus tard."},
  {"Mise à jour","Éteindre la MPC d'abord. Toucher MISE À JOUR, puis lancer ENVOYER-AU-TELEPHONE sur le PC."},

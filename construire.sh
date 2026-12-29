@@ -1,7 +1,7 @@
 #!/bin/bash
 # Paquets : aapt apksigner dalvik-exchange libandroid-23-java zipalign, un JDK, et pip install ziglang
 set -e; cd "$(dirname "$0")"; unset JAVA_TOOL_OPTIONS
-V=1.8; A=/usr/lib/android-sdk/platforms/android-23/android.jar; rm -rf b; mkdir -p b/c
+V=1.9; A=/usr/lib/android-sdk/platforms/android-23/android.jar; rm -rf b; mkdir -p b/c
 aapt package -f -M AndroidManifest.xml -S res -I $A --min-sdk-version 23 --target-sdk-version 33 -0 arsc -F b/a.apk
 aapt package -f -m -J b -M AndroidManifest.xml -S res -I $A
 javac -Xlint:-options -encoding UTF-8 -source 8 -target 8 -bootclasspath $A -d b/c b/be/abracadabja/mpc/R.java src/be/abracadabja/mpc/*.java

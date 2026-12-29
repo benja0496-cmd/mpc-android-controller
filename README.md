@@ -4,7 +4,7 @@
 
 Launch clips, mix 8 or 16 tracks, turn the Q-Links, change views and drive the transport from an Android phone. The names, colours and values come from your project, live.
 
-**[⬇ Download version 1.8](https://github.com/benja0496-cmd/mpc-android-controller/raw/main/download/MPC-Android-Controller-1.8.zip)** (Android app + Windows installers for the MPC)
+**[⬇ Download version 1.9](https://github.com/benja0496-cmd/mpc-android-controller/raw/main/download/MPC-Android-Controller-1.9.zip)** (Android app + Windows installers for the MPC)
 
 By **ABRACADABJA**. The app is in English and French. [Version française plus bas](#en-français).
 
@@ -12,6 +12,7 @@ By **ABRACADABJA**. The app is in English and French. [Version française plus b
 | --- | --- |
 | ![Clips](captures/clips.png) | ![Mixer, 8 tracks](captures/mixeur-8.png) |
 | ![Mixer, 16 tracks](captures/mixeur-16.png) | ![Q-Link](captures/q-link.png) |
+| ![Q-Link mode](captures/q-link-mode.png) | ![Views, colour icons](captures/views.png) |
 | ![Phone sensors](captures/capteurs.png) | ![MPC screen](captures/ecran.png) |
 
 *Rendered previews with a made-up project.*
@@ -21,6 +22,8 @@ By **ABRACADABJA**. The app is in English and French. [Version française plus b
 - **Clips:** 8 or 16 tracks, launch, stop, create, select, delete.
 - **Mixer:** 8 or 16 faders (volume, pan, sends), with Mute, Solo and Rec on every track.
 - **Q-Link:** 8 or 16 encoders with their real names and values.
+- **Q-Link mode in one touch (new in 1.9):** Screen, Project 1, Project 2, Track, Pad Scene, Pad Param. [Needs a one-time setup](#q-link-mode).
+- **Three icon styles:** drawings, symbols, colour (new in 1.9).
 - **Views and transport:** open the MPC's pages, play, stop, record, loop, tempo.
 - **MPC screen:** the MPC's own screen on the phone over Wi-Fi, touch included, with shortcuts around it.
 - **MIDI pages:** sliders, buttons, XY pad, encoders, plus four pages of encoders to rename. Made for MIDI Learn.
@@ -47,6 +50,17 @@ By **ABRACADABJA**. The app is in English and French. [Version française plus b
 6. On the MPC, Preferences > MIDI: enable the phone's port.
 7. Optional: run `BLUETOOTH-AUTO.bat`, so the MPC reconnects to the phone by itself.
 
+### Q-Link mode
+
+The « Q-LINK MODE » button on the Q-LINK page does nothing until both of these are done:
+
+1. On the MPC, Preferences > MIDI: **enable Control on the phone's port**, not only the port itself.
+2. Once only: save your project, then run `REGLER-MODE-QLINK.bat`. It links the button to the MPC's « Q-Link Mode » MIDI Learn function and restarts the MPC. It changes two entries, « Q-Link Mode » and function 84, in the MIDI Learn files and keeps the originals in `MPC Documents/sauvegarde-midi-learn`.
+
+The MPC's MIDI Learn reaches these six modes only. Volume, pan and sends are on the MIXER page, FADER button.
+
+### If it does not connect
+
 If the MPC does not see the phone, or connects without MIDI, run `REPARER-BLUETOOTH.bat`. **Do not post its result file:** it can contain Bluetooth keys.
 
 To update later, touch « Connected » > UPDATE on the phone, then run `ENVOYER-AU-TELEPHONE.bat` on the PC. The phone accepts files only while that window is open, only from the local network, and only with the same signature.
@@ -65,7 +79,7 @@ To update later, touch « Connected » > UPDATE on the phone, then run `ENVOYER-
 
 **Votre téléphone Android devient un contrôleur tactile pour la MPC Live III, en Bluetooth MIDI.** Clips, mixeur 8 ou 16 pistes avec Mute, Solo et Rec, Q-Link, vues, lecture, écran de la MPC à distance, pages MIDI et capteurs du téléphone. L'application est en français et en anglais, au choix dans la page « Connecté ». Le manuel est dedans : « Connecté » > MANUEL.
 
-**[⬇ Télécharger la version 1.8](https://github.com/benja0496-cmd/mpc-android-controller/raw/main/download/MPC-Android-Controller-1.8.zip)**
+**[⬇ Télécharger la version 1.9](https://github.com/benja0496-cmd/mpc-android-controller/raw/main/download/MPC-Android-Controller-1.9.zip)**
 
 1. Décompressez l'archive sur le PC. Enregistrez votre projet sur la MPC.
 2. MPC allumée et sur le Wi-Fi : lancez `INSTALLER-SCRIPT-MPC.bat`. Donnez l'adresse de la MPC, puis le **nom Bluetooth exact** du téléphone, sans virgule.
@@ -74,6 +88,13 @@ To update later, touch « Connected » > UPDATE on the phone, then run `ENVOYER-
 5. Rallumez la MPC, ouvrez sa page Bluetooth et connectez le téléphone.
 6. Sur la MPC, Préférences > MIDI : activez le port du téléphone.
 7. En option : `BLUETOOTH-AUTO.bat`, pour que la MPC se reconnecte toute seule. Il faut Addin Restore 1.3.0 ou plus récent.
+
+**Mode Q-Link (nouveau dans la 1.9).** La touche « MODE Q-LINK » de la page Q-LINK choisit en un toucher Écran, Projet 1, Projet 2, Piste, Scène pads ou Param. pad. Elle ne fait rien tant que ces deux réglages ne sont pas faits :
+
+1. Sur la MPC, Préférences > MIDI : **activez Control sur le port du téléphone**, pas seulement le port.
+2. Une seule fois : enregistrez votre projet, puis lancez `REGLER-MODE-QLINK.bat`. Il relie la touche à la fonction MIDI Learn « Q-Link Mode » et redémarre la MPC. Il change deux lignes, « Q-Link Mode » et la fonction 84, et garde les originaux dans `MPC Documents/sauvegarde-midi-learn`.
+
+Volume, pan et sends sont dans la page MIXER, touche FADER.
 
 Essayé seulement avec un Samsung Galaxy S25 et une MPC Live III sous MPC OS 3.11. Les installateurs ont été rendus génériques pour cette version : cette partie n'a été essayée qu'en simulation. Commencez sur un projet sans importance.
 

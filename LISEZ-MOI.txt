@@ -1,12 +1,12 @@
-MPC CONTROLEUR 1.8 - ANDROID (reprise du contrôleur NanoPi v57)
+MPC CONTROLEUR 1.9 - ANDROID (reprise du contrôleur NanoPi v57)
 
 INSTALLER
 1. PC : MPC allumée, projet sauvegardé, lancer INSTALLER-SCRIPT-MPC.bat (mot de passe de la MPC).
    Donner l'adresse de la MPC, puis le nom Bluetooth exact du téléphone.
-2. Téléphone : ouvrir MPC-Controleur-1.8.apk.
+2. Téléphone : ouvrir MPC-Controleur-1.9.apk.
 3. Ouvrir l'application AVANT de rallumer la MPC, puis éteindre et rallumer la MPC.
 4. Si la MPC ne se reconnecte pas seule : la connecter au téléphone.
-5. MPC, Préférences > MIDI : activer le port du téléphone (Control aussi, pour les flèches MODE de la page Q-Link).
+5. MPC, Préférences > MIDI : activer le port du téléphone (Control aussi, pour la touche MODE Q-LINK).
 
 UTILISER
 - MPC : clips, Q-Link, mixeur, vues, lecture.   MIDI : sliders, boutons, XY, encodeurs.   LIVE : 4 pages d'encodeurs.
@@ -33,6 +33,15 @@ Il faut le script MPC 3.7 : INSTALLER-SCRIPT-MPC.bat, puis redémarrer la MPC.
 À gauche : fermer, principal, clips, mixeur, plugin, grille, navigateur. Mixeur : retoucher pour changer de page.
 À droite : piste, lecture/pause, stop, rec, piste - / +, boucle, annuler.
 Boutons colorés selon l'état de la MPC : il faut le script MPC 3.7.
+
+MODE Q-LINK (nouveau dans la 1.9)
+Page Q-LINK, touche MODE Q-LINK : écran, projet 1, projet 2, piste, scène pads, param. pad, en un toucher.
+OBLIGATOIRE, sinon rien ne change :
+1. MPC, Préférences > MIDI : activer Control sur le port du téléphone.
+2. Une seule fois : sauvegarder le projet, puis lancer REGLER-MODE-QLINK.bat. La MPC redémarre.
+
+ICÔNES (nouveau dans la 1.9)
+OPTIONS > THÈMES > Icônes : DESSINS, SYMBOLES ou COULEUR.
 
 BLUETOOTH AUTOMATIQUE
 Lancer une fois BLUETOOTH-AUTO.bat : un petit assistant sur la MPC reconnecte le téléphone tout seul,

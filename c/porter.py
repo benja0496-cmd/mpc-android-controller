@@ -105,7 +105,7 @@ bloc('  char l[200],ip[40];int y=BAR+6;ip_get','static void map(int rx,int ry,in
   text(&FM,M,y+10,"MPC",TXT);bouton(x0,y,w,46,"ÉCRAN DE LA MPC",0,ACC,A_RSO,0);bouton(x0+w+g,y,w,46,rs_ip,0,ACC,A_RSK,2);
   bouton(x0+2*(w+g),y,w,46,*rs_mdp?"MOT DE PASSE : OK":"MOT DE PASSE",0,ACC,A_RSK,3);y+=54;
   text(&FM,M,y+10,"Réglages",TXT);bouton(x0+w+g,y,w,46,"OPTIONS",0,ACC,A_OPT,0);bouton(x0+2*(w+g),y,w,46,"MISE À JOUR",0,ACC,A_TEL,3);y+=56;
-  snprintf(l,sizeof l,"Application 1.8 (NanoPi v57)     Wi-Fi : %s     Verrouiller : doigt 2 s sur « Connecté »",ip);text(&FT,M,y,l,MUT);y+=24;
+  snprintf(l,sizeof l,"Application 1.9 (NanoPi v57)     Wi-Fi : %s     Verrouiller : doigt 2 s sur « Connecté »",ip);text(&FT,M,y,l,MUT);y+=24;
   int n=(H-6-y)/18;if(n>NJ)n=NJ;for(int i=0;i<n;i++)text(&FT,M,y+i*18,jrn[NJ-n+i],MUT);
 }
 ''')
@@ -209,6 +209,28 @@ r('"mpc_adresse = %s\\nmpc_mot_de_passe = %s\\n",rs_ip,rs_mdp);','"mpc_adresse =
 r('    else if(!strcmp(k,"mpc_adresse"))','    else if(!strcmp(k,"langue"))langue=atoi(v)==1;\n    else if(!strcmp(k,"mpc_adresse"))')
 r('text(&FS,x0+12,y,ble_msg,','text(textw(&FS,ble_msg)>2*w+g-20?textw(&FT,ble_msg)>2*w+g-20?&FP:&FT:&FS,x0+12,y,ble_msg,')
 r('text(&FS,x0+12,y+24,l,MUT);y+=58;','text(&FS,x0+12,y+24,l,MUT);{int lw=(w-g)/2;for(int i=0;i<2;i++)bouton(x0+2*(w+g)+i*(lw+g),y-4,lw,46,i?"ENGLISH":"FRANÇAIS",langue==i,ACC,A_LG,i);}y+=58;')
+# ---------------- 1.9 : icones COULEUR et choix direct du mode Q-Link
+r('else if(!strcmp(k,"icones"))icones=atoi(v)==1;','else if(!strcmp(k,"icones"))icones=clampi(atoi(v),0,2);')
+r('static const u8 fam[24]={0,1,1,1,1,1,2,3,3,2,4,3,5,5,2,2,4,0,2,2,5,5,1,4};','static const u8 fam[30]={0,1,1,1,1,1,2,3,3,2,4,3,5,5,2,2,4,0,2,2,5,5,1,4, 2,0,1,3,4,5};   /* 24 a 29 : modes Q-Link */')
+r('float e=S*1.7f>2?S*1.7f:2;','float e=S*1.7f>2?S*1.7f:2;\n  if(icones==2){static const u32 vif[6]={0xffc02e,0xff8a4a,0x55b4ff,0x3fdcab,0xc09cff,0xff7585};B=vif[fam[n]];T=0x16181c;A=0xffffff;e*=1.15f;}      /* COULEUR : carre vif, dessin sombre */')
+r('  case 23:{static const float h[5]={20,15,9,5,11};',"""  case 24:P(T,8,4,24,14);P(B,10,6,20,10);P(A,12,8,9,6);L(T,20,18,20,22);L(T,14,22.5f,26,22.5f);break;
+  case 25:case 26:P(T,8,4.5f,10,6);P(T,8,7,24,15);{char b[2]={n==25?'1':'2',0};ctext(S*13>26?&FM:&FS,(int)PX(20),(int)PY(14.6f),b,icones==2?A:B,0);}break;
+  case 27:P(A,6,5,6,16);P(T,14,5,11,4.4f);P(T,20,10.8f,14,4.4f);P(T,14,16.6f,8,4.4f);break;
+  case 28:for(i=0;i<3;i++)P(i==1?A:T,7+i*9,4.5f,7.5f,7.5f);for(i=0;i<3;i++)P(T,7+i*9,14,7.5f,7.5f);L(B,18,6.2f,18,10.2f);L(B,18,6.2f,21.4f,8.2f);L(B,18,10.2f,21.4f,8.2f);break;
+  case 29:P(T,6,6,13,13);C(T,27,12.5f,6);L(A,27,12.5f,30.5f,8.5f);break;
+  case 23:{static const float h[5]={20,15,9,5,11};""")
+r('wb=(ww-2*62-3*g)/4;','wb=(ww-2*62-4*g)/5;');r('static const char*sn[4]={"CLASSIQUE","RELIEF","DESSINS","SYMBOLES"};','static const char*sn[5]={"CLASSIQUE","RELIEF","DESSINS","SYMBOLES","COULEUR"};')
+r('for(int k=0;k<4;k++){int x=x0+(k>1)*(62+2*wb+2*g)+62+(k&1)*(wb+g)-(k>1)*0;if(!(k&1))','for(int k=0;k<5;k++){int x=x0+62+k*(wb+g)+(k>1)*62;if(k==0||k==2)')
+r('    bouton(x,BAR+8,wb,38,sn[k],','    bouton(x,BAR+8,wb,38,sn[k],',1)
+r('k>1?icones==(k&1):style==(k&1)','k>1?icones==k-2:style==k')
+r('case A_STYLE:if(i>1)icones=i&1;else style=i;','case A_STYLE:if(i>1)icones=i-2;else style=i;')
+# mode Q-Link : la MPC bute aux deux bouts de cette liste (0 Screen a 5 Pad Param) : retour au debut, puis le bon nombre de pas
+r('static void draw_qlink(void){\n','static void icone2(int n,int X,int Y,float S);\nstatic int qm_on,qm_v=-1,qm_bas,qm_haut;static u32 qm_t;               /* panneau ouvert, mode demande, pas restants */\nstatic const char*const qm_n[6]={"ÉCRAN","PROJET 1","PROJET 2","PISTE","SCÈNE PADS","PARAM. PAD"};\nstatic void draw_modes(void){int g=10,cw=(W-2*M-2*g)/3,y0=BAR+8,ch=(H-50-34-y0-g)/2,S=clampi((ch-50)*10/26,10,60);if(S*40/10>cw-24)S=(cw-24)*10/40;\n  for(int i=0;i<6;i++){int x=M+i%3*(cw+g),y=y0+i/3*(ch+g),on=qm_v==i&&(qm_bas||qm_haut),ap=on||appuye(A_QMV,i);boite(x,y,cw,ch,ap?3:2,ap?mel(ACC,28):PAN,ap?ACC:LIN);\n    icone2(24+i,x+cw/2-S*2,y+(ch-34-S*26/10)/2+2,S/10.f);ctext(&FM,x+cw/2,y+ch-22,qm_n[i],TXT,cw-10);zone(x,y,cw,ch,A_QMV,i);}\n  ctext(&FT,W/2,H-66,"Volume, pan et sends : page MIXER, touche FADER",MUT,W-20);}\nstatic void draw_qlink(void){\n')
+r('  if(qvue8)draw_qlink8();else{','  if(qm_on)draw_modes();else if(qvue8)draw_qlink8();else{')
+i=s.index('  for(int k=0;k<2;k++){fleche(M+X8(276)+k*X8(102)');j=s.index('  bouton(M+X8(428),y,X8(86),h,"PLUGIN"',i);s=s[:i]+'  bouton(M+X8(276),y,X8(144),h,qm_on?"RETOUR":"MODE Q-LINK",qm_on,ACC,A_QMP,0);\n'+s[j:]
+r('A_MAN,A_MANC,A_MANP,A_LG,','A_MAN,A_MANC,A_MANP,A_LG,A_QMP,A_QMV,')
+r('  case A_LG:','  case A_QMP:qm_on=!qm_on;break;\n  case A_QMV:qm_v=i;qm_bas=7;qm_haut=i;qm_t=now();break;\n  case A_LG:')
+r('  if(eg_t&&(int)(t-eg_t)>3500)','  if(page!=P_QL||!abonne)qm_on=qm_bas=qm_haut=0;\n  if((qm_bas||qm_haut)&&(int)(t-qm_t)>=0){if(qm_bas){qmode(0);qm_t=t+(--qm_bas?25:90);}else{qmode(1);qm_t=t+50;qm_haut--;}if(!qm_bas&&!qm_haut){qm_on=0;dirty=1;}}\n  if(eg_t&&(int)(t-eg_t)>3500)')
 open('moteur.c','w').write(s)
 e=open('ecran.h').read()
 def q(a,b,n=1):
